@@ -1,0 +1,80 @@
+<!doctype html>
+<title>Lila Peck</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #faf9f5;
+    --card: #ffffff;
+    --text: #141413;
+    --muted: #6b6a63;
+    --border: #e9e8e3;
+    --accent: #2a78d6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 80px;
+  }
+  h1 {
+    font-size: 28px;
+    margin: 0 0 4px;
+  }
+  .sub {
+    color: var(--muted);
+    margin: 0 0 40px;
+  }
+  h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0 0 16px;
+  }
+  .card {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-decoration: none;
+    color: inherit;
+    margin-bottom: 14px;
+  }
+  .card:hover {
+    border-color: var(--accent);
+  }
+  .card h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+  }
+  .card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+</style>
+<main>
+  <h1>Lila Peck</h1>
+  <p class="sub">Projects and things I've built.</p>
+
+  <h2>Projects</h2>
+
+  <a class="card" href="projects/iambigtrip-dashboard.html">
+    <h3>@iambigtrip Channel Dashboard</h3>
+    <p>Analytics dashboard analyzing 538 public YouTube videos plus TikTok profile stats &mdash; engagement trends, posting cadence, performance by format and duration, top/bottom videos, and title-keyword lift, all rendered client-side.</p>
+  </a>
+
+  <a class="card" href="https://github.com/lilapeck/spotify-mood-playlist">
+    <h3>Spotify Mood Playlist</h3>
+    <p>Type a mood, get a Spotify playlist built from your own library, ranked by Last.fm artist tags.</p>
+  </a>
+</main>
