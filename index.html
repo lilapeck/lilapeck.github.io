@@ -61,20 +61,33 @@
     color: var(--muted);
     font-size: 14px;
   }
+  .about { margin: 0 0 40px; line-height: 1.6; }
+  .links { margin: 0; }
+  .links a { color: var(--accent); }
+  h2 { margin-top: 36px; }
+  .sub + h2 { margin-top: 0; }
 </style>
 <main>
   <h1>Lila Peck</h1>
-  <p class="sub">Projects and things I've built.</p>
+  <p class="sub">Sophomore at Vanderbilt University · Nashville, TN</p>
+
+  <h2>About</h2>
+  <p class="about">I study Human &amp; Organizational Development with minors in Generative AI, Data Science and Business. I'm looking for roles in AI, data analytics, product management and business strategy. I build small, working things and test them honestly, including writing down where they fall short.</p>
 
   <h2>Projects</h2>
-
-  <a class="card" href="projects/iambigtrip-dashboard.html">
-    <h3>@iambigtrip Channel Dashboard</h3>
-    <p>Analytics dashboard analyzing 538 public YouTube videos plus TikTok profile stats &mdash; engagement trends, posting cadence, performance by format and duration, top/bottom videos, and title-keyword lift, all rendered client-side.</p>
+  <a class="card" href="https://github.com/lilapeck/palate">
+    <h3>Palate</h3>
+    <p>A taste-profile recommender. Drop in things you love from any category and get recommendations with a &ldquo;why this fits you&rdquo; and a familiar&nbsp;&harr;&nbsp;unexpected slider. Picks are checked against real catalogs, and compared against plain Gemini with documented results. Express + Gemini.</p>
   </a>
-
+  <a class="card" href="https://lilapeck.github.io/artists-analytics-dashboard/">
+    <h3>Artist Analytics Dashboard</h3>
+    <p>Analytics for a creator's channel: 538 public YouTube videos plus TikTok profile stats. Engagement trends, posting cadence, performance by format and duration, top/bottom videos and title-keyword lift, all rendered client-side.</p>
+  </a>
   <a class="card" href="https://github.com/lilapeck/spotify-mood-playlist">
     <h3>Spotify Mood Playlist</h3>
-    <p>Type a mood, get a Spotify playlist built from your own library, ranked by Last.fm artist tags.</p>
+    <p>Type a mood, get a Spotify playlist built from your own library, ranked by Last.fm artist tags. Python.</p>
   </a>
+
+  <h2>Contact</h2>
+  <p class="links"><a href="https://www.linkedin.com/in/lila-peck">LinkedIn</a> · <a href="https://github.com/lilapeck">GitHub</a></p>
 </main>
