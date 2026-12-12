@@ -1,93 +1,415 @@
 <!doctype html>
-<title>Lila Peck</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lila Peck · Technology, culture &amp; entertainment</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lila Peck, a Vanderbilt student exploring AI, technology, entertainment, media, product and strategy. Projects: Palate, Artist Analytics Dashboard, Spotify Mood Playlist.">
+<meta name="theme-color" content="#F3EFE6">
+<meta property="og:title" content="Lila Peck">
+<meta property="og:description" content="Exploring the intersection of technology, culture &amp; entertainment.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F3EFE6'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%231F36E0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-  :root {
-    color-scheme: light;
-    --bg: #faf9f5;
-    --card: #ffffff;
-    --text: #141413;
-    --muted: #6b6a63;
-    --border: #e9e8e3;
-    --accent: #2a78d6;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    padding: 0;
-    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-  }
-  main {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 64px 24px 80px;
-  }
-  h1 {
-    font-size: 28px;
-    margin: 0 0 4px;
-  }
-  .sub {
-    color: var(--muted);
-    margin: 0 0 40px;
-  }
-  h2 {
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--muted);
-    margin: 0 0 16px;
-  }
-  .card {
-    display: block;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-    text-decoration: none;
-    color: inherit;
-    margin-bottom: 14px;
-  }
-  .card:hover {
-    border-color: var(--accent);
-  }
-  .card h3 {
-    margin: 0 0 6px;
-    font-size: 16px;
-  }
-  .card p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 14px;
-  }
-  .about { margin: 0 0 40px; line-height: 1.6; }
-  .links { margin: 0; }
-  .links a { color: var(--accent); }
-  h2 { margin-top: 36px; }
-  .sub + h2 { margin-top: 0; }
+:root{
+  --ivory:#F3EFE6;
+  --panel:#E8E1D1;
+  --ink:#14110F;
+  --muted:#5E584E;
+  --line:rgba(20,17,15,.16);
+  --cobalt:#1F36E0;
+  --serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --pad:clamp(1.25rem,4vw,3.5rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.js body{opacity:0;animation:pagein .8s var(--ease) .05s forwards}
+@keyframes pagein{to{opacity:1}}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+::selection{background:var(--cobalt);color:var(--ivory)}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:2px}
+
+/* grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.skip{position:absolute;left:var(--pad);top:-4rem;background:var(--ink);color:var(--ivory);padding:.6rem 1rem;z-index:100;font-family:var(--mono);font-size:.8rem}
+.skip:focus{top:.75rem}
+
+.mono{font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:400}
+
+/* animated underline links */
+.ul{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:2px;transition:background-size .35s var(--ease),color .2s}
+.ul:hover{background-size:0 1px;background-position:100% 100%;color:var(--cobalt)}
+.ul:hover{background-image:linear-gradient(var(--cobalt),var(--cobalt))}
+.ul.arrow::after{content:" ↗";display:inline-block;transition:transform .3s var(--ease)}
+.ul.arrow:hover::after{transform:translate(2px,-2px)}
+
+/* nav */
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:1rem var(--pad);mix-blend-mode:normal}
+.top .mono{color:var(--ink)}
+.top nav{display:flex;gap:1.6rem}
+.top a{text-decoration:none}
+.top{background:linear-gradient(var(--ivory) 55%,transparent)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;padding:6.5rem var(--pad) 3rem;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+#constellation{position:absolute;inset:0;width:100%;height:100%;z-index:0;touch-action:pan-y}
+.hero-copy{position:relative;z-index:1;pointer-events:none;max-width:1500px}
+.hero-copy a{pointer-events:auto}
+.eyebrow{display:flex;gap:1.2rem;flex-wrap:wrap;margin:0 0 1.2rem}
+.eyebrow span+span::before{content:"/";margin-right:1.2rem;color:var(--cobalt)}
+h1{font:400 clamp(4.6rem,15.5vw,15rem)/.82 var(--serif);letter-spacing:-.035em;margin:0 0 1.6rem}
+h1 em{color:var(--cobalt);font-style:italic}
+.tagline{font:400 clamp(1.7rem,3.6vw,3.3rem)/1.08 var(--serif);max-width:15em;margin:0 0 1.8rem;letter-spacing:-.01em}
+.tagline em{font-style:italic;color:var(--cobalt)}
+.intro{max-width:34rem;margin:0 0 1.8rem;color:#2c2823}
+.hero-links{display:flex;gap:1.8rem;flex-wrap:wrap;font-family:var(--mono);font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
+.hint{position:absolute;right:var(--pad);bottom:2.2rem;z-index:1;text-align:right}
+
+/* section scaffolding */
+section{padding:clamp(4.5rem,10vw,9rem) var(--pad)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);padding-top:.9rem;margin-bottom:clamp(2rem,5vw,4rem)}
+.sec-head h2{font:400 clamp(1rem,1.4vw,1.2rem)/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;margin:0}
+
+/* projects */
+.project{display:grid;gap:clamp(1.5rem,3vw,3rem);margin-bottom:clamp(4rem,8vw,7rem);align-items:end}
+.project:last-child{margin-bottom:0}
+.p-feature{grid-template-columns:repeat(12,1fr)}
+.p-feature .media{grid-column:1 / span 8}
+.p-feature .info{grid-column:9 / span 4}
+.pair{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1.5rem,3vw,3rem);align-items:start}
+.pair .project{margin:0;grid-template-columns:1fr}
+.pair .a{grid-column:1 / span 7}
+.pair .b{grid-column:8 / span 5;margin-top:clamp(0rem,8vw,7rem)}
+.media{position:relative;display:block;text-decoration:none;overflow:hidden;background:var(--panel);cursor:pointer}
+.media img{transition:transform .9s var(--ease)}
+.media:hover img{transform:scale(1.035)}
+.num{display:block;margin-bottom:.8rem}
+.p-title{font:400 clamp(3rem,6vw,6rem)/.9 var(--serif);letter-spacing:-.03em;margin:0 0 1.1rem}
+.pair .p-title{font-size:clamp(2.4rem,4.4vw,4.2rem)}
+.p-title a{text-decoration:none}
+.p-title a:hover{color:var(--cobalt)}
+.p-desc{margin:0 0 1.2rem;max-width:32rem}
+.stack{margin:0 0 1.2rem;color:var(--cobalt)}
+.facts{list-style:none;margin:0 0 1.4rem;padding:0;border-top:1px solid var(--line)}
+.facts li{padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.92rem;color:#2c2823}
+.links{display:flex;gap:1.6rem;flex-wrap:wrap;font-family:var(--mono);font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+
+/* Palate composition */
+.palate-media{aspect-ratio:16/11;background:#E9DCD6}
+.palate-media .one{position:absolute;left:5%;top:7%;width:76%;box-shadow:0 30px 60px -28px rgba(20,17,15,.45)}
+.palate-media .two{position:absolute;right:4%;bottom:6%;width:50%;box-shadow:0 30px 60px -28px rgba(20,17,15,.5)}
+.palate-media img{border:1px solid rgba(20,17,15,.12)}
+.palate-media:hover .one{transform:scale(1.03) translate(-.5%,-.5%)}
+.palate-media:hover .two{transform:scale(1.04) translate(.5%,.5%)}
+.palate-media .one,.palate-media .two{transition:transform .9s var(--ease)}
+
+/* Dashboard composition */
+.dash-media{background:#DDE1F3;aspect-ratio:5/4}
+.dash-media .one{position:absolute;left:6%;top:8%;width:112%;box-shadow:0 30px 60px -28px rgba(20,17,15,.4);border:1px solid rgba(20,17,15,.12)}
+.dash-media .two{position:absolute;left:6%;bottom:-6%;width:52%;box-shadow:0 30px 60px -28px rgba(20,17,15,.45);border:1px solid rgba(20,17,15,.12)}
+.dash-media .one,.dash-media .two{transition:transform .9s var(--ease)}
+.dash-media:hover .one{transform:scale(1.03)}
+.dash-media:hover .two{transform:scale(1.05)}
+
+/* Spotify treatment */
+.mood-media{background:var(--ink);color:var(--ivory);aspect-ratio:4/5;padding:clamp(1.2rem,2.5vw,2rem);display:flex;flex-direction:column;justify-content:space-between}
+.mood-media .mono{color:#b9b3a6}
+.mood-q{font:italic 400 clamp(1.6rem,3vw,2.6rem)/1.05 var(--serif);margin:0}
+.bars{display:flex;align-items:flex-end;gap:3px;height:34%}
+.bars i{flex:1;height:var(--h);background:var(--cobalt);transform-origin:bottom;transition:background .4s}
+.mood-media:hover .bars i{background:#5f73ff}
+.js .bars i{animation:eq 2.4s ease-in-out infinite;animation-delay:calc(var(--d) * -1s)}
+@keyframes eq{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.35)}}
+.steps{list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;line-height:1.7;color:#d8d2c5}
+.steps b{color:#8798ff;font-weight:500;margin-right:.7rem}
+
+/* cursor chip */
+.chip{position:fixed;left:0;top:0;z-index:60;pointer-events:none;background:var(--cobalt);color:var(--ivory);font:500 .72rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:.7rem .9rem;border-radius:99px;opacity:0;transition:opacity .2s;white-space:nowrap}
+.chip.on{opacity:1}
+
+/* about */
+.about{background:var(--ink);color:var(--ivory)}
+.about .sec-head{border-color:var(--ivory)}
+.about .mono{color:#b9b3a6}
+.about-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1.5rem,3vw,3rem)}
+.about-big{grid-column:1 / span 7;font:400 clamp(2.2rem,5vw,4.8rem)/1.02 var(--serif);letter-spacing:-.02em;margin:0}
+.about-big em{color:#8798ff}
+.about-side{grid-column:9 / span 4;align-self:end}
+.about-side p{margin:0 0 1.2rem;color:#d8d2c5}
+.about-side dl{margin:1.8rem 0 0;border-top:1px solid rgba(243,239,230,.25)}
+.about-side dl div{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;padding:.7rem 0;border-bottom:1px solid rgba(243,239,230,.25);font-size:.95rem}
+.about-side dt{font:400 .74rem/1.9 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#b9b3a6}
+.about-side dd{margin:0}
+
+/* contact */
+.contact{padding-bottom:3rem}
+.big-cta{font:400 clamp(3.4rem,11vw,10rem)/.88 var(--serif);letter-spacing:-.035em;margin:0 0 2.2rem}
+.big-cta em{color:var(--cobalt)}
+.contact .links{font-size:.9rem;gap:2.2rem}
+.foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:clamp(3rem,7vw,6rem);padding-top:1rem;border-top:1px solid var(--line)}
+
+/* reveals */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--rd,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .top nav{gap:1rem}
+  .hero{padding-top:calc(5.5rem + 300px);min-height:auto}
+  .hint{display:none}
+  .p-feature,.pair{display:block}
+  .p-feature .media,.pair .a,.pair .b{grid-column:auto}
+  .info{margin-top:1.4rem}
+  .pair .b{margin-top:clamp(3.5rem,10vw,5rem)}
+  .pair .a{margin-bottom:clamp(3.5rem,10vw,5rem)}
+  .about-big,.about-side{grid-column:1 / -1}
+  .about-side{margin-top:2.2rem}
+  .dash-media{aspect-ratio:4/3.4}
+  .mood-media{aspect-ratio:1/1.05}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .top nav a:nth-child(3){display:none}
+  .eyebrow span:nth-child(3){display:none}
+  .dash-media .two{display:none}
+  .dash-media{aspect-ratio:16/9}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js body{opacity:1}
+  .js .reveal{opacity:1;transform:none}
+}
 </style>
-<main>
-  <h1>Lila Peck</h1>
-  <p class="sub">Sophomore at Vanderbilt University · Nashville, TN</p>
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
 
-  <h2>About</h2>
-  <p class="about">I study Human &amp; Organizational Development with minors in Generative AI, Data Science and Business. I'm looking for roles in AI, data analytics, product management and business strategy. I build small, working things and test them honestly, including writing down where they fall short.</p>
+<header class="top">
+  <a class="mono ul" href="#top" style="color:var(--ink)">L. Peck</a>
+  <nav aria-label="Primary" class="mono">
+    <a class="ul" href="#work">Work</a>
+    <a class="ul" href="#about">About</a>
+    <a class="ul" href="#contact">Contact</a>
+  </nav>
+</header>
 
-  <h2>Projects</h2>
-  <a class="card" href="https://github.com/lilapeck/palate">
-    <h3>Palate</h3>
-    <p>A taste-profile recommender. Drop in things you love from any category and get recommendations with a &ldquo;why this fits you&rdquo; and a familiar&nbsp;&harr;&nbsp;unexpected slider. Picks are checked against real catalogs, and compared against plain Gemini with documented results. Express + Gemini.</p>
-  </a>
-  <a class="card" href="https://lilapeck.github.io/artists-analytics-dashboard/">
-    <h3>Artist Analytics Dashboard</h3>
-    <p>Analytics for a creator's channel: 538 public YouTube videos plus TikTok profile stats. Engagement trends, posting cadence, performance by format and duration, top/bottom videos and title-keyword lift, all rendered client-side.</p>
-  </a>
-  <a class="card" href="https://github.com/lilapeck/spotify-mood-playlist">
-    <h3>Spotify Mood Playlist</h3>
-    <p>Type a mood, get a Spotify playlist built from your own library, ranked by Last.fm artist tags. Python.</p>
-  </a>
+<main id="top">
+  <div class="hero">
+    <canvas id="constellation" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <p class="eyebrow mono"><span>Vanderbilt University</span><span>Nashville, TN</span><span>Portfolio 2026</span></p>
+      <h1>Lila <em>Peck</em></h1>
+      <p class="tagline">Exploring the intersection of technology, <em>culture</em> &amp; entertainment.</p>
+      <p class="intro">I'm a Vanderbilt student interested in how AI and data shape what people discover, watch, listen to and talk about. I build small, working products and write down honestly how well they work.</p>
+      <div class="hero-links">
+        <a class="ul arrow" href="https://www.linkedin.com/in/lila-peck">LinkedIn</a>
+        <a class="ul arrow" href="https://github.com/lilapeck">GitHub</a>
+        <a class="ul" href="#work">See the work ↓</a>
+      </div>
+    </div>
+    <p class="hint mono" aria-hidden="true">Move through my interests</p>
+  </div>
 
-  <h2>Contact</h2>
-  <p class="links"><a href="https://www.linkedin.com/in/lila-peck">LinkedIn</a> · <a href="https://github.com/lilapeck">GitHub</a></p>
+  <section id="work" aria-labelledby="work-h">
+    <div class="sec-head reveal"><h2 id="work-h">Selected work</h2><span class="mono">03 projects</span></div>
+
+    <article class="project p-feature">
+      <a class="media palate-media reveal" href="https://github.com/lilapeck/palate" data-cursor="View project" tabindex="-1" aria-hidden="true">
+        <img class="one" src="assets/palate-recs.jpg" width="1700" height="1195" alt="" loading="lazy">
+        <img class="two" src="assets/palate-profile.jpg" width="1700" height="1195" alt="" loading="lazy">
+      </a>
+      <div class="info reveal" style="--rd:.1s">
+        <span class="num mono">01 · Featured</span>
+        <h3 class="p-title"><a href="https://github.com/lilapeck/palate">Palate</a></h3>
+        <p class="p-desc">Every app knows one slice of your taste. Palate reads a mixed list (a song, a film, a city, a bowl of something warm), writes the thread that connects it, then recommends what to love next, with a slider from familiar to unexpected and a reason for each pick.</p>
+        <p class="stack mono">Express · Gemini · TMDB · iTunes · Open Library</p>
+        <ul class="facts">
+          <li>Every pick is checked against a real catalog, so it can't be invented or the wrong kind of thing.</li>
+          <li>Tested against plain Gemini with a blind comparison. The result was a near tie, and I wrote that up as it was.</li>
+          <li>Runs locally. Not hosted.</li>
+        </ul>
+        <div class="links">
+          <a class="ul arrow" href="https://youtu.be/yqeQM5hAj_k">Watch the demo</a>
+          <a class="ul arrow" href="https://github.com/lilapeck/palate">Read the code</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="pair">
+      <article class="project a">
+        <a class="media dash-media reveal" href="https://lilapeck.github.io/artists-analytics-dashboard/" data-cursor="Open live" tabindex="-1" aria-hidden="true">
+          <img class="one" src="assets/dash-views.jpg" width="2160" height="781" alt="" loading="lazy">
+          <img class="two" src="assets/dash-format.jpg" width="1060" height="719" alt="" loading="lazy">
+        </a>
+        <div class="info reveal" style="--rd:.1s">
+          <span class="num mono">02</span>
+          <h3 class="p-title"><a href="https://lilapeck.github.io/artists-analytics-dashboard/">Artist Analytics Dashboard</a></h3>
+          <p class="p-desc">A case study on one creator's public channel, <a class="ul" href="https://www.youtube.com/@iambigtrip">@iambigtrip</a>: 538 public YouTube videos plus TikTok profile stats. Posting cadence, format performance, top and bottom videos and title-keyword lift, all computed in the browser. It also states plainly which metrics public data can't show.</p>
+          <p class="stack mono">JavaScript · Client-side charts · Public data</p>
+          <div class="links">
+            <a class="ul arrow" href="https://lilapeck.github.io/artists-analytics-dashboard/">Open the dashboard</a>
+            <a class="ul arrow" href="https://github.com/lilapeck/artists-analytics-dashboard">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project b">
+        <a class="media mood-media reveal" href="https://github.com/lilapeck/spotify-mood-playlist" data-cursor="View project" tabindex="-1" aria-hidden="true">
+          <span class="mono">Diagram · not a screenshot</span>
+          <p class="mood-q">“rainy day coding, low-key but not sad”</p>
+          <div class="bars" id="bars"></div>
+          <ol class="steps">
+            <li><b>01</b>Mood → target genre keywords</li>
+            <li><b>02</b>Your tracks → artists → Last.fm tags</li>
+            <li><b>03</b>Rank by tag overlap</li>
+            <li><b>04</b>Top 20 → private playlist</li>
+          </ol>
+        </a>
+        <div class="info reveal" style="--rd:.1s">
+          <span class="num mono">03</span>
+          <h3 class="p-title"><a href="https://github.com/lilapeck/spotify-mood-playlist">Spotify Mood Playlist</a></h3>
+          <p class="p-desc">Type a mood, get a private playlist built from your own library. Spotify removed audio features and artist genres for new apps, so I rebuilt the matching on Last.fm's community tags and documented the API changes I hit along the way.</p>
+          <p class="stack mono">Python · Spotify Web API · Last.fm</p>
+          <div class="links"><a class="ul arrow" href="https://github.com/lilapeck/spotify-mood-playlist">Read the code</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about" class="about" aria-labelledby="about-h">
+    <div class="sec-head reveal"><h2 id="about-h">About</h2><span class="mono">Nashville, TN</span></div>
+    <div class="about-grid">
+      <p class="about-big reveal">I'm curious how technology shapes what people <em>discover</em>, consume and connect with.</p>
+      <div class="about-side reveal" style="--rd:.12s">
+        <p>The same thing that makes me love an album is probably why I love a film, a city or a coffee shop, yet every app sees only its own slice of that. That gap is what I like working on, and it's why my projects keep circling recommendations, taste and the data behind them.</p>
+        <p>I'd rather ship something small that works and say plainly where it falls short than overstate it.</p>
+        <dl>
+          <div><dt>School</dt><dd>Vanderbilt University, sophomore</dd></div>
+          <div><dt>Major</dt><dd>Human &amp; Organizational Development</dd></div>
+          <div><dt>Minors</dt><dd>Generative AI, Data Science, Business</dd></div>
+          <div><dt>Looking for</dt><dd>AI, data analytics, product management, business strategy</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <div class="sec-head reveal"><h2 id="contact-h">Contact</h2><span class="mono">Open to opportunities</span></div>
+    <p class="big-cta reveal">Let's talk about <em>what's next.</em></p>
+    <div class="links reveal" style="--rd:.1s">
+      <a class="ul arrow" href="https://www.linkedin.com/in/lila-peck">LinkedIn</a>
+      <a class="ul arrow" href="https://github.com/lilapeck">GitHub</a>
+    </div>
+    <div class="foot mono"><span>© 2026 Lila Peck</span><span>Set in Instrument Serif, DM Sans &amp; DM Mono</span></div>
+  </section>
 </main>
+
+<div class="chip" id="chip" aria-hidden="true"></div>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* scroll reveals */
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('in'); }); }
+
+  /* equalizer bars (decorative) */
+  var bars = document.getElementById('bars');
+  if (bars) {
+    var h = [.35,.6,.45,.8,.55,.9,.5,.7,.4,.85,.6,.3,.75,.5,.95,.65,.4,.8,.55,.7,.35,.6,.85,.45];
+    h.forEach(function(v,i){ var b=document.createElement('i'); b.style.setProperty('--h',(v*100)+'%'); b.style.setProperty('--d',((i*37)%24)/10); bars.appendChild(b); });
+  }
+
+  /* cursor chip over project images */
+  var chip = document.getElementById('chip');
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    document.querySelectorAll('[data-cursor]').forEach(function(m){
+      m.addEventListener('mouseenter',function(){ chip.textContent=m.getAttribute('data-cursor')+' ↗'; chip.classList.add('on'); });
+      m.addEventListener('mouseleave',function(){ chip.classList.remove('on'); });
+      m.addEventListener('mousemove',function(e){ chip.style.transform='translate('+(e.clientX+16)+'px,'+(e.clientY+16)+'px)'; });
+    });
+  }
+
+  /* interests constellation */
+  var cv = document.getElementById('constellation'), hero = cv.parentElement, ctx = cv.getContext('2d');
+  var N = [
+    ['AI',.55,.2],['Music',.86,.14],['Film & TV',.88,.5],['Data',.5,.58],['Product',.74,.8],['Strategy',.42,.9],
+    ['Discovery',.72,.42],['Taste',.6,.04],['Media',.9,.78],['Culture',.32,.34],['Recommendation',.58,.7],['People',.28,.66]
+  ].map(function(n,i){ return {t:n[0],bx:n[1],by:n[2],ph:i*1.7,x:0,y:0,ox:0,oy:0}; });
+  var E = [[0,6],[0,3],[0,7],[1,6],[1,7],[2,6],[2,8],[3,10],[3,11],[4,10],[4,5],[4,8],[5,11],[6,10],[9,0],[9,11],[9,7],[6,3]];
+  var W,H,dpr,rect,mouse={x:-999,y:-999},active=-1,visible=true,t0=performance.now();
+  function layout(){
+    dpr=Math.min(devicePixelRatio||1,2); W=hero.clientWidth; H=hero.clientHeight;
+    cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    rect = W>860 ? {x:W*.5,y:H*.14,w:W*.44,h:H*.66} : {x:W*.08,y:96,w:W*.74,h:280};
+    draw(performance.now());
+  }
+  function pos(n,t){
+    var a=reduce?0:1;
+    var x=rect.x+n.bx*rect.w+Math.sin(t/2600+n.ph)*10*a, y=rect.y+n.by*rect.h+Math.cos(t/3100+n.ph*1.3)*10*a;
+    var dx=x-mouse.x, dy=y-mouse.y, d=Math.hypot(dx,dy), R=130;
+    var px=0,py=0; if(d<R&&d>0){ var f=(1-d/R)*38; px=dx/d*f; py=dy/d*f; }
+    n.ox+=(px-n.ox)*.12; n.oy+=(py-n.oy)*.12;
+    n.x=x+n.ox; n.y=y+n.oy;
+  }
+  function nb(i){ var s={}; s[i]=1; E.forEach(function(e){ if(e[0]===i)s[e[1]]=1; if(e[1]===i)s[e[0]]=1; }); return s; }
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    N.forEach(function(n){ pos(n,t); });
+    var near = active>=0 ? nb(active) : null;
+    ctx.lineWidth=1;
+    E.forEach(function(e){
+      var a=N[e[0]],b=N[e[1]], hot = near && near[e[0]] && near[e[1]] && (e[0]===active||e[1]===active);
+      ctx.strokeStyle = hot ? '#1F36E0' : (near ? 'rgba(20,17,15,.08)' : 'rgba(20,17,15,.24)');
+      ctx.lineWidth = hot?1.5:1;
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+    });
+    ctx.font='500 12px "DM Mono", monospace'; ctx.textBaseline='middle';
+    N.forEach(function(n,i){
+      var on = !near || near[i], me = i===active;
+      ctx.globalAlpha = on?1:.3;
+      ctx.fillStyle = me||(near&&on)?'#1F36E0':'#14110F';
+      ctx.beginPath(); ctx.arc(n.x,n.y,me?7:4,0,6.283); ctx.fill();
+      if(me){ ctx.strokeStyle='#1F36E0'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(n.x,n.y,13,0,6.283); ctx.stroke(); }
+      ctx.fillText(n.t.toUpperCase(), n.x+(me?18:12), n.y);
+    });
+    ctx.globalAlpha=1;
+  }
+  function frame(t){
+    if(visible && !document.hidden) draw(t);
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  function pick(x,y){
+    var best=-1,bd=34; N.forEach(function(n,i){ var d=Math.hypot(n.x-x,n.y-y); if(d<bd){bd=d;best=i;} }); return best;
+  }
+  function setMouse(e){ var r=cv.getBoundingClientRect(); mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top; var a=pick(mouse.x,mouse.y); if(a!==active){active=a; cv.style.cursor=a>=0?'pointer':'default';} if(reduce) draw(performance.now()); }
+  hero.addEventListener('pointermove',setMouse);
+  hero.addEventListener('pointerdown',function(e){ if(e.pointerType==='touch') setMouse(e); });
+  hero.addEventListener('pointerleave',function(){ mouse.x=mouse.y=-999; active=-1; if(reduce) draw(performance.now()); });
+  new IntersectionObserver(function(es){ visible=es[0].isIntersecting; }).observe(hero);
+  addEventListener('resize',layout);
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){ layout(); });
+  layout();
+  if(!reduce) requestAnimationFrame(frame);
+})();
+</script>
+<noscript><style>body{opacity:1!important;animation:none!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</body>
+</html>
